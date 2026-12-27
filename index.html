@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agustín Manzano, portfolio</title>
+<meta name="description" content="Portfolio de Agustín Manzano, AI engineer. Software, machine learning, sistemas agénticos y robótica.">
+<meta property="og:title" content="Agustín Manzano, AI engineer"><meta property="og:description" content="Software, machine learning y robótica."><meta property="og:url" content="https://agustinmanzano.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233a2bff'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:only light;--sun:#ffd23f;--ink:#14123a;--w:80;--bg:#3a2bff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;touch-action:pan-y pinch-zoom}.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}
+body{margin:0;background:var(--bg);color:#fff;font:18px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anybody,Impact,sans-serif;font-weight:850;font-variation-settings:"wdth" var(--w);line-height:.88;letter-spacing:-.02em;margin:0}
+h1 span,h2 span{display:block;white-space:nowrap}p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+main{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* capítulos */
+section{min-height:190vh;position:relative}
+.pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3.4vw,52px);padding-bottom:clamp(28px,4.4vw,64px);gap:clamp(16px,2vw,28px);pointer-events:none}
+.pin a,.pin button{pointer-events:auto}
+h2{font-size:clamp(42px,8.2vw,148px)}@media(max-width:640px){h2{font-size:10vw}}.lead{font-size:clamp(18px,1.55vw,24px);max-width:34ch;line-height:1.4}
+.dark{color:var(--ink)}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(20px,3.4vw,52px);font-weight:600}
+header a{text-decoration:none;padding-block:10px}header a:hover{text-decoration:underline;text-underline-offset:5px}header nav{display:flex;gap:clamp(14px,2vw,30px)}
+@media(max-width:640px){header nav a:not(:last-child){display:none}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header id="top"><a href="#inicio">Agustín Manzano</a><nav aria-label="Secciones"><a href="#agentes">Agentes</a><a href="#clientes">Clientes</a><a href="#ml">Machine learning</a><a href="#robots">Robótica</a><a href="#recorrido">Recorrido</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<style>
+#inicio h1{font-size:clamp(58px,14.6vw,270px)}#inicio .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#inicio .lead{max-width:30ch;font-size:clamp(20px,2vw,31px);line-height:1.25}.hint{font-weight:600}
+</style>
+<section id="inicio" data-f="0" data-bg="#3a2bff" data-c="#ffffff" data-a="#ffd23f" data-t="#ffffff" style="min-height:150vh"><div class="pin">
+<h1 aria-label="Agustín Manzano"><span>Agustín</span><span>Manzano</span></h1>
+<div class="row"><p class="lead">AI engineer. Software, machine learning y robótica.</p><p class="hint"><span class="mouse">Mové el mouse. Hacé clic. Bajá.</span><span class="touch">Pasá el dedo. Tocá. Bajá.</span></p></div></div></section>
+
+<style>
+.orders{display:flex;flex-wrap:wrap;gap:10px}.orders button{background:transparent;border:2px solid var(--ink);padding:11px 18px;min-height:48px;cursor:pointer;font-weight:600;text-align:start}.orders button:hover,.orders button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;min-height:62px;font-weight:600;font-size:clamp(17px,1.4vw,21px)}.steps li{opacity:.28;transition:opacity .35s}.steps li.on{opacity:1}
+</style>
+<section id="agentes" class="dark" data-f="1" data-bg="#ffd23f" data-c="#14123a" data-a="#e5371b" data-t="#14123a"><div class="pin">
+<h2><span>Sistemas</span><span>agénticos</span></h2>
+<p class="lead">Varios agentes se reparten el trabajo y uno coordina. Probalo con una orden:</p>
+<div class="orders" id="orders"></div><ol class="steps" id="steps" aria-live="polite"></ol></div></section>
+
+<style>.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);max-width:1240px}.cases h3{margin:0 0 4px;font-size:clamp(19px,1.6vw,25px);line-height:1.15}@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr);gap:14px}.cases p{font-size:16px;line-height:1.38}}</style>
+<section id="clientes" data-f="2" data-bg="#f6f6f8" data-c="#3a2bff" data-a="#e5371b" data-t="#14123a" class="dark"><div class="pin">
+<h2><span>Trabajo con</span><span>clientes</span></h2>
+<p class="lead">Trabajo junto al cliente, desde entender el problema hasta dejar la solución en uso.</p>
+<div class="cases"><div><h3>Un centro médico</h3><p>La dirección pasó de buscar en planillas a preguntarles a sus propios datos.</p></div><div><h3>Lina, para AsLatina</h3><p>Un agente que atiende por WhatsApp, llevado a producción.</p></div><div><h3>Crombie</h3><p>Productos, sistemas internos y desarrollos end to end con IA, como forward deployed engineer.</p></div></div></div></section>
+
+<section id="ml" data-f="3" data-bg="#f6f6f8" data-c="#3a2bff" data-a="#e5371b" data-t="#14123a" class="dark"><div class="pin">
+<h2><span>Machine</span><span>learning</span></h2>
+<p class="lead">Modelos para problemas de negocio, de la prueba de concepto al producto.</p>
+<div class="cases"><div><h3>Scoring crediticio</h3><p>Modelos de riesgo para evaluar créditos.</p></div><div><h3>Forecasting</h3><p>Pronósticos para la industria del retail.</p></div><div><h3>Recomendación</h3><p>Sistemas de recomendación para retail.</p></div></div></div></section>
+
+<section id="robots" data-f="4" data-bg="#d9320f" data-c="#ffffff" data-a="#ffd23f" data-t="#ffffff"><div class="pin">
+<h2><span>Tesis: drones</span><span>coordinados</span></h2>
+<p class="lead">Un equipo de drones recibe una instrucción en lenguaje natural y se organiza para buscar personas. Hoy funciona en simulación; el próximo paso son los robots reales.</p></div></section>
+
+<section data-f="5" data-bg="#14123a" data-c="#ffd23f" data-a="#ffffff" data-t="#ffffff"><div class="pin">
+<h2><span>Robótica y</span><span>otros proyectos</span></h2>
+<div class="cases"><div><h3>Robot esférico</h3><p>Rueda moviendo un péndulo interno. Mecánica y control, desde cero.</p></div><div><h3>Robots que aprenden un camino</h3><p>Lo hacés una vez a mano y lo repiten solos. En equipo, en la UdeSA.</p></div><div><h3>Primer puesto, AI Weekend 2025</h3><p>Hackathon de procesamiento de lenguaje.</p></div></div></div></section>
+
+<style>.jobs{list-style:none;margin:0;padding:0;max-width:1100px}.jobs li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) 7em;gap:4px 24px;padding:clamp(9px,1.1vw,16px) 0;border-top:2px solid var(--ink);align-items:baseline}.jobs b{font-size:clamp(20px,2vw,30px);line-height:1.1}.jobs i{font-style:normal;text-align:end}@media(max-width:700px){.jobs li{grid-template-columns:minmax(0,1fr) auto}.jobs span{grid-row:2;grid-column:1/-1;font-size:16px}}</style>
+<section id="recorrido" class="dark" data-f="6" data-bg="#ffd23f" data-c="#14123a" data-a="#e5371b" data-t="#14123a"><div class="pin">
+<h2><span>Recorrido</span></h2>
+<ol class="jobs"><li><b>Synapse AI</b><span>Fundador. Forward deployed con cada cliente</span><i>2025 a hoy</i></li><li><b>Crombie</b><span>AI engineer, Centro de Excelencia</span><i>2025 a hoy</i></li><li><b>Vortex</b><span>AI developer, sistemas de agentes</span><i>2025</i></li><li><b>Scale AI</b><span>Entrenamiento y prueba de modelos</span><i>2024 a 2025</i></li><li><b>UdeSA</b><span>Ingeniería en Inteligencia Artificial, terminando la tesis</span><i>desde 2022</i></li></ol></div></section>
+
+<style>#contacto{min-height:100vh}.links{display:flex;flex-wrap:wrap;gap:8px clamp(20px,3vw,48px);font-size:clamp(24px,3vw,46px);font-weight:600}.links .mail{flex-basis:100%;font-size:min(1em,calc((100vw - 40px)/19))}.links a{padding-block:8px;text-underline-offset:8px}.sr{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}</style>
+<section id="contacto" data-f="7" data-bg="#3a2bff" data-c="#ffffff" data-a="#ffd23f" data-t="#ffffff"><div class="pin">
+<h2 class="sr">Hablemos</h2>
+<p class="lead">¿Tenés un problema difícil? Contámelo.</p>
+<div class="links"><a class="mail" href="mailto:manzanoagustinfederico@gmail.com">manzanoagustinfederico@gmail.com</a><a href="https://calendar.app.google/nYhP27PCA291TkqF6" target="_blank" rel="noopener">Agendar 20 minutos</a><a href="https://www.linkedin.com/in/agustin-manzano-2955b71b8">LinkedIn</a><a href="https://github.com/AgustinManzano">GitHub</a><a href="https://www.synapseai.com.ar">Synapse AI</a></div></div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="swarm.js"></script>
+</body></html>
